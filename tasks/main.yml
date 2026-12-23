@@ -1,0 +1,55 @@
+---
+- name: Check supported OS family
+  ansible.builtin.assert:
+    that:
+      - ansible_facts['os_family'] in ['Debian', 'RedHat']
+    fail_msg: This role supports Debian and RedHat OS families
+
+- name: Load OS-specific variables
+  ansible.builtin.include_vars: "{{ lookup('ansible.builtin.first_found', webserver_vars_lookup) }}"
+  vars:
+    webserver_vars_lookup:
+      files:
+        - "{{ ansible_facts['os_family'] }}.yml"
+        - default.yml
+      paths:
+        - "{{ role_path }}/vars"
+
+- name: Install web server
+  ansible.builtin.package:
+    name: "{{ webserver_package }}"
+    state: present
+
+- name: Apply OS-specific steps
+  ansible.builtin.include_tasks: "{{ ansible_facts['os_family'] }}.yml"
+
+- name: Create site root
+  ansible.builtin.file:
+    path: "{{ webserver_root }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Deploy index page
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ webserver_root }}/index.html"
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Deploy site config
+  ansible.builtin.template:
+    src: site.conf.j2
+    dest: "{{ webserver_conf }}"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reload nginx
+
+- name: Start and enable web server
+  ansible.builtin.service:
+    name: "{{ webserver_service }}"
+    state: started
+    enabled: true

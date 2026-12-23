@@ -1,0 +1,20 @@
+---
+argument_specs:
+  main:
+    short_description: Nginx web server
+    options:
+      webserver_port:
+        description: HTTP listen port
+        type: int
+        default: 80
+      webserver_root:
+        description: Site document root
+        type: str
+        default: /var/www/webserver
+      webserver_server_name:
+        description: Nginx server name
+        type: str
+      webserver_site_title:
+        description: Index page heading
+        type: str
+        default: Hello from Ansible

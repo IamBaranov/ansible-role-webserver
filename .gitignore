@@ -1,0 +1,4 @@
+.ansible/
+.cache/
+*.retry
+__pycache__/

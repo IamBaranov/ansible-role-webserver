@@ -1,0 +1,6 @@
+server {
+    listen {{ webserver_port }} default_server;
+    server_name {{ webserver_server_name }};
+    root {{ webserver_root }};
+    index index.html;
+}

@@ -1,0 +1,19 @@
+---
+galaxy_info:
+  role_name: webserver
+  author: student
+  description: Nginx web server for Ubuntu and Rocky Linux
+  license: MIT
+  min_ansible_version: "2.16"
+  platforms:
+    - name: Ubuntu
+      versions:
+        - jammy
+    - name: EL
+      versions:
+        - "9"
+  galaxy_tags:
+    - nginx
+    - web
+    - linux
+dependencies: []
