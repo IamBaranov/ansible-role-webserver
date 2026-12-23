@@ -20,6 +20,12 @@
     name: "{{ webserver_package }}"
     state: present
 
+- name: Install extra packages
+  ansible.builtin.package:
+    name: "{{ webserver_extra_packages }}"
+    state: present
+  when: webserver_extra_packages | length > 0
+
 - name: Apply OS-specific steps
   ansible.builtin.include_tasks: "{{ ansible_facts['os_family'] }}.yml"
 
@@ -47,6 +53,10 @@
     group: root
     mode: "0644"
   notify: Reload nginx
+
+- name: Validate nginx configuration
+  ansible.builtin.command: nginx -t
+  changed_when: false
 
 - name: Start and enable web server
   ansible.builtin.service:

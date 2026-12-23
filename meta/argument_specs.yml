@@ -22,3 +22,8 @@ argument_specs:
         description: Enable gzip in this server block
         type: bool
         default: true
+      webserver_extra_packages:
+        description: Additional packages to install
+        type: list
+        elements: str
+        default: []
