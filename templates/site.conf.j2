@@ -3,4 +3,9 @@ server {
     server_name {{ webserver_server_name }};
     root {{ webserver_root }};
     index index.html;
+{% if webserver_gzip %}
+    gzip on;
+{% else %}
+    gzip off;
+{% endif %}
 }

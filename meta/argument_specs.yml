@@ -18,3 +18,7 @@ argument_specs:
         description: Index page heading
         type: str
         default: Hello from Ansible
+      webserver_gzip:
+        description: Enable gzip in this server block
+        type: bool
+        default: true
